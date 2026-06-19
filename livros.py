@@ -1,3 +1,4 @@
+from utils import limpar_tela, pausar
 from database import conectar
 
 
@@ -40,6 +41,7 @@ def cadastrar_livro():
     conexao.commit()
 
     print("Livro cadastrado com sucesso!")
+    input("Pressione ENTER para continuar...")
 
     cursor.close()
     conexao.close()
@@ -105,4 +107,36 @@ def buscar_livro_por_id():
 
     cursor.close()
     conexao.close()
+
+
+def menu_livros():
+    opcao = ""
+
+    while opcao != "0":
+        limpar_tela()
+        print("\n===== MENU LIVROS =====")
+        print("1 - Cadastrar livro")
+        print("2 - Listar livros")
+        print("3 - Buscar livro por ID")
+        print("0 - Voltar")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            limpar_tela()
+            cadastrar_livro()
+            pausar()
+        elif opcao == "2":
+            limpar_tela()
+            listar_livros()
+            pausar()
+        elif opcao == "3":
+            limpar_tela()
+            buscar_livro_por_id()
+            pausar()
+        elif opcao == "0":
+            print("Voltando ao menu principal...")
+        else:
+            print("Opção inválida.")
+            pausar()
 

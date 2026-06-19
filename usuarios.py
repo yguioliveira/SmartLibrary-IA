@@ -1,3 +1,4 @@
+from utils import limpar_tela, pausar
 from database import conectar
 
 
@@ -100,3 +101,36 @@ def buscar_usuario_por_id():
 
     cursor.close()
     conexao.close()
+
+
+def menu_usuarios():
+    opcao = ""
+
+    while opcao != "0":
+        limpar_tela()
+        print("\n===== MENU USUÁRIOS =====")
+        print("1 - Cadastrar usuário")
+        print("2 - Listar usuários")
+        print("3 - Buscar usuário por ID")
+        print("0 - Voltar")
+
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            limpar_tela()
+            cadastrar_usuario()
+            pausar()
+        elif opcao == "2":
+            limpar_tela()
+            listar_usuarios()
+            pausar()
+        elif opcao == "3":
+            limpar_tela()
+            buscar_usuario_por_id()
+            pausar()
+        elif opcao == "0":
+            print("Voltando ao menu principal...")
+        else:
+            print("Opção inválida.")
+            pausar()
+
