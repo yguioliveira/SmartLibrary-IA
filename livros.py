@@ -41,7 +41,6 @@ def cadastrar_livro():
     conexao.commit()
 
     print("Livro cadastrado com sucesso!")
-    input("Pressione ENTER para continuar...")
 
     cursor.close()
     conexao.close()

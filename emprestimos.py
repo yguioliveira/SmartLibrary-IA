@@ -14,7 +14,23 @@ def registrar_emprestimo():
     id_usuario = int(input("Digite o seu id: "))
     id_livro = int(input("Digite o id do livro: "))
 
-   
+    sql_usuario = """
+    SELECT id, nome, email
+    FROM usuarios
+    WHERE id = %s
+    """
+
+    valores_usuario = (id_usuario,)
+
+    cursor.execute(sql_usuario, valores_usuario)
+
+    usuario = cursor.fetchone()
+
+    if usuario is None:
+        print("Usuário não encontrado.")
+        cursor.close()
+        conexao.close()
+        return
 
     sql = """
     SELECT id, titulo, autor, genero, ano, quantidade
@@ -66,6 +82,9 @@ def registrar_emprestimo():
     else:
         print("Livro não encontrado.")
 
+    cursor.close()
+    conexao.close()
+
 
 def listar_emprestimos():
     conexao = conectar()
@@ -104,6 +123,9 @@ def listar_emprestimos():
             print("-" * 30)
     else:
         print("Nenhum empréstimo cadastrado.")
+
+    cursor.close()
+    conexao.close()
 
 
 def menu_emprestimos():
