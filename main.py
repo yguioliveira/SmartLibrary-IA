@@ -1,6 +1,7 @@
 from utils import limpar_tela, pausar
 from livros import menu_livros
 from usuarios import menu_usuarios
+from emprestimos import menu_emprestimos
 
 
 def menu_principal():
@@ -24,8 +25,7 @@ def menu_principal():
             menu_usuarios()
         elif opcao == "3":
             limpar_tela()
-            print("Módulo de empréstimos ainda não implementado.")
-            pausar()
+            menu_emprestimos()
         elif opcao == "0":
             print("Saindo do sistema...")
         else:
