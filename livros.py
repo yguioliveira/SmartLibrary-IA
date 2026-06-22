@@ -67,7 +67,13 @@ def listar_livros():
 
     if livros:
         for livro in livros:
-            exibir_livro(livro)
+            print(f"ID: {livro[0]}")
+            print(f"Título: {livro[1]}")
+            print(f"Autor: {livro[2]}")
+            print(f"Gênero: {livro[3]}")
+            print(f"Ano: {livro[4]}")
+            print(f"Quantidade: {livro[5]}")
+            print("-" * 30)
     else:
         print("Nenhum livro cadastrado.")
 

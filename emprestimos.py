@@ -128,6 +128,78 @@ def listar_emprestimos():
     conexao.close()
 
 
+def devolver_livro():
+    conexao = conectar()
+
+    if conexao is None:
+        print("Não foi possível conectar ao banco.")
+        return
+
+    cursor = conexao.cursor()
+
+    id_emprestimo = int(input("Digite o id do empréstimo: "))
+
+    sql = """
+    SELECT id, id_livro, status
+    FROM emprestimos
+    WHERE id = %s
+    """
+
+    valores = (id_emprestimo,)
+
+    cursor.execute(sql, valores)
+
+    emprestimo = cursor.fetchone()
+
+    if emprestimo is None:
+        print("Empréstimo não encontrado.")
+        cursor.close()
+        conexao.close()
+        return
+
+    id_livro = emprestimo[1]
+    status = emprestimo[2]
+
+    if status == "devolvido":
+        print("Este empréstimo já foi devolvido.")
+        cursor.close()
+        conexao.close()
+        return
+
+    confirmar = input("Confirmar devolução? (s/n): ")
+
+    if confirmar.lower() == "s":
+        sql_devolucao = """
+        UPDATE emprestimos
+        SET status = 'devolvido',
+            data_devolucao = CURRENT_TIMESTAMP
+        WHERE id = %s
+        """
+
+        valores_devolucao = (id_emprestimo,)
+
+        cursor.execute(sql_devolucao, valores_devolucao)
+
+        sql_atualizar_livro = """
+        UPDATE livros
+        SET quantidade = quantidade + 1
+        WHERE id = %s
+        """
+
+        valores_livro = (id_livro,)
+
+        cursor.execute(sql_atualizar_livro, valores_livro)
+
+        conexao.commit()
+
+        print("Livro devolvido com sucesso!")
+    else:
+        print("Devolução cancelada.")
+
+    cursor.close()
+    conexao.close()
+
+
 def menu_emprestimos():
     opcao = ""
 
@@ -136,6 +208,7 @@ def menu_emprestimos():
         print("\n===== MENU EMPRÉSTIMOS =====")
         print("1 - Registrar empréstimo")
         print("2 - Listar empréstimos")
+        print("3 - Devolver livro")
         print("0 - Voltar")
 
         opcao = input("Escolha uma opção: ")
@@ -147,6 +220,10 @@ def menu_emprestimos():
         elif opcao == "2":
             limpar_tela()
             listar_emprestimos()
+            pausar()
+        elif opcao == "3":
+            limpar_tela()
+            devolver_livro()
             pausar()
         elif opcao == "0":
             print("Voltando ao menu principal...")
