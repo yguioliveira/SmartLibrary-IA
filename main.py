@@ -2,6 +2,7 @@ from utils import limpar_tela, pausar
 from livros import menu_livros
 from usuarios import menu_usuarios
 from emprestimos import menu_emprestimos
+from recomendacoes import menu_recomendacoes
 
 
 def menu_principal():
@@ -13,6 +14,7 @@ def menu_principal():
         print("1 - Livros")
         print("2 - Usuários")
         print("3 - Empréstimos")
+        print("4 - Recomendações")
         print("0 - Sair")
 
         opcao = input("Escolha uma opção: ")
@@ -26,10 +28,14 @@ def menu_principal():
         elif opcao == "3":
             limpar_tela()
             menu_emprestimos()
+        elif opcao == "4":
+            limpar_tela()
+            menu_recomendacoes()
         elif opcao == "0":
             print("Saindo do sistema...")
         else:
             print("Opção inválida.")
             pausar()
+
 
 menu_principal()
