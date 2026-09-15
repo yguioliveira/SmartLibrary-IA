@@ -1,71 +1,92 @@
-# SmartLibrary IA
+# 📚 SmartLibrary IA
 
-Sistema de gerenciamento de biblioteca feito em Python com MySQL.
+Sistema de gerenciamento de biblioteca desenvolvido em Python com MySQL, com cadastro de livros e usuários, controle de empréstimos e devoluções, e recomendações simples com base no histórico de uso.
 
-O projeto funciona pelo terminal e permite gerenciar livros, usuários, empréstimos, devoluções e recomendações simples com base no histórico de empréstimos do usuário.
+O projeto funciona via terminal e simula o funcionamento de uma biblioteca real, desde o cadastro do acervo até o acompanhamento dos empréstimos em andamento.
 
-## Funcionalidades
+---
 
-- Cadastro, listagem e busca de livros
-- Cadastro, listagem e busca de usuários
-- Registro de empréstimos
-- Listagem de empréstimos
-- Devolução de livros
-- Recomendações por usuário
-- Listagem de livros disponíveis
+## 🎯 Objetivo
 
-## Tecnologias
+Desenvolver uma solução capaz de gerenciar o acervo e os usuários de uma biblioteca, controlando o ciclo de empréstimo e devolução dos livros e sugerindo novas leituras com base no histórico de cada usuário.
 
-- Python
+---
+
+## 🚀 Funcionalidades
+
+### 📖 Gerenciamento de livros
+
+- Cadastro, listagem e busca de livros;
+- Consulta de livros disponíveis.
+
+### 👤 Gerenciamento de usuários
+
+- Cadastro, listagem e busca de usuários.
+
+### 🔄 Empréstimos e devoluções
+
+- Registro de empréstimos;
+- Listagem de empréstimos ativos;
+- Devolução de livros.
+
+### 💡 Recomendações
+
+- Sugestões de leitura por usuário, com base no histórico de empréstimos.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+- Python 3
 - MySQL
-- mysql-connector-python
+- `mysql-connector-python`
 
-## Estrutura
+---
 
-```text
-smartlibrary-ia/
-├── database.py
-├── livros.py
-├── usuarios.py
-├── emprestimos.py
-├── recomendacoes.py
-├── main.py
-├── utils.py
-├── requirements.txt
-└── README.md
+## 🧠 Conceitos aplicados
+
+Durante o desenvolvimento deste projeto foram aplicados conceitos como:
+
+- Modelagem e integração com banco de dados relacional (MySQL);
+- Organização do código em módulos por responsabilidade (livros, usuários, empréstimos, recomendações);
+- Uso de variáveis de ambiente para proteger credenciais (`.env`);
+- Construção de menus interativos via terminal;
+- Lógica de recomendação baseada em histórico de uso.
+
+---
+
+## ▶️ Como executar
+
+1. Clone este repositório:
+
+```
+git clone https://github.com/yguioliveira/SmartLibrary-IA.git
+cd SmartLibrary-IA
 ```
 
-## Configuração
+2. Instale as dependências:
 
-Instale as dependências:
-
-```bash
+```
 pip install -r requirements.txt
 ```
 
-Crie um arquivo `.env` na raiz do projeto usando o `.env.example` como base:
+3. Crie um arquivo `.env` na raiz do projeto usando o `.env.example` como base:
 
-```text
+```
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=sua_senha_aqui
 DB_NAME=smartlibrary
 ```
 
-O arquivo `.env` não deve ser enviado para o GitHub.
+> O arquivo `.env` não deve ser enviado para o GitHub.
 
-## Banco de Dados
-
-Crie o banco:
+4. Crie o banco de dados:
 
 ```sql
 CREATE DATABASE smartlibrary;
 USE smartlibrary;
-```
 
-Crie as tabelas:
-
-```sql
 CREATE TABLE livros (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(150) NOT NULL,
@@ -94,14 +115,20 @@ CREATE TABLE emprestimos (
 );
 ```
 
-## Como Executar
+5. Execute o programa:
 
-Depois de configurar o banco e o `.env`, execute:
-
-```bash
+```
 python main.py
 ```
 
-## Status
+---
 
-MVP finalizado com funcionalidades principais de biblioteca e recomendações simples.
+## 🎓 Contexto acadêmico
+
+Projeto desenvolvido como atividade pessoal para consolidar conhecimentos de Python e integração com banco de dados.
+
+---
+
+## 📌 Status
+
+MVP finalizado, com as funcionalidades principais de biblioteca e recomendações simples em funcionamento.
