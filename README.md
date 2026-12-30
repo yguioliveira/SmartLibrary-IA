@@ -1,61 +1,39 @@
-# 📚 SmartLibrary IA
+# SmartLibrary IA
 
-Sistema de gerenciamento de biblioteca desenvolvido em Python com MySQL, com cadastro de livros e usuários, controle de empréstimos e devoluções, e recomendações simples com base no histórico de uso.
+> Apesar do nome, o projeto não usa inteligência artificial: as sugestões vêm de uma consulta SQL que procura livros disponíveis dos gêneros que o usuário já pegou emprestado.
+
+Sistema de gerenciamento de biblioteca desenvolvido em Python com MySQL, com cadastro de livros e usuários, controle de empréstimos e devoluções, e sugestões por gênero com base no histórico de empréstimos.
 
 O projeto funciona via terminal e simula o funcionamento de uma biblioteca real, desde o cadastro do acervo até o acompanhamento dos empréstimos em andamento.
 
----
+## Funcionalidades
 
-## 🎯 Objetivo
-
-Desenvolver uma solução capaz de gerenciar o acervo e os usuários de uma biblioteca, controlando o ciclo de empréstimo e devolução dos livros e sugerindo novas leituras com base no histórico de cada usuário.
-
----
-
-## 🚀 Funcionalidades
-
-### 📖 Gerenciamento de livros
+### Gerenciamento de livros
 
 - Cadastro, listagem e busca de livros;
 - Consulta de livros disponíveis.
 
-### 👤 Gerenciamento de usuários
+### Gerenciamento de usuários
 
 - Cadastro, listagem e busca de usuários.
 
-### 🔄 Empréstimos e devoluções
+### Empréstimos e devoluções
 
 - Registro de empréstimos;
 - Listagem de empréstimos ativos;
 - Devolução de livros.
 
-### 💡 Recomendações
+### Recomendações
 
 - Sugestões de leitura por usuário, com base no histórico de empréstimos.
 
----
-
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 - Python 3
 - MySQL
 - `mysql-connector-python`
 
----
-
-## 🧠 Conceitos aplicados
-
-Durante o desenvolvimento deste projeto foram aplicados conceitos como:
-
-- Modelagem e integração com banco de dados relacional (MySQL);
-- Organização do código em módulos por responsabilidade (livros, usuários, empréstimos, recomendações);
-- Uso de variáveis de ambiente para proteger credenciais (`.env`);
-- Construção de menus interativos via terminal;
-- Lógica de recomendação baseada em histórico de uso.
-
----
-
-## ▶️ Como executar
+## Como executar
 
 1. Clone este repositório:
 
@@ -121,14 +99,12 @@ CREATE TABLE emprestimos (
 python main.py
 ```
 
----
-
-## 🎓 Contexto acadêmico
+## Contexto acadêmico
 
 Projeto desenvolvido como atividade pessoal para consolidar conhecimentos de Python e integração com banco de dados.
 
----
+## Limitações
 
-## 📌 Status
-
-MVP finalizado, com as funcionalidades principais de biblioteca e recomendações simples em funcionamento.
+- Interface somente em terminal, sem autenticação.
+- Não há testes automatizados; entradas numéricas inválidas podem encerrar o programa.
+- O repositório não declara uma licença.
